@@ -1,0 +1,32 @@
+{
+  "projects": [
+    {
+      "name": "Website Refresh",
+      "owner": "Mona",
+      "status": "In Progress",
+      "recentActivity": "Homepage design approved",
+      "priority": "High"
+    },
+    {
+      "name": "Mobile App",
+      "owner": "Alex",
+      "status": "In Review",
+      "recentActivity": "Beta build shared with stakeholders",
+      "priority": "Medium"
+    },
+    {
+      "name": "Analytics Migration",
+      "owner": "Priya",
+      "status": "Planning",
+      "recentActivity": "Data requirements workshop completed",
+      "priority": "High"
+    },
+    {
+      "name": "Support Portal",
+      "owner": "Jordan",
+      "status": "Complete",
+      "recentActivity": "Production release completed",
+      "priority": "Low"
+    }
+  ]
+}

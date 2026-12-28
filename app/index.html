@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Project Pulse</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="dashboard">
+      <header class="dashboard__header">
+        <div>
+          <p class="eyebrow">Team workspace</p>
+          <h1>Project Pulse</h1>
+          <p class="dashboard__subtitle">A clear view of active work, ownership, and momentum.</p>
+        </div>
+        <div class="dashboard__summary" aria-label="Project summary">
+          <span id="project-count">0</span>
+          <span>projects</span>
+        </div>
+      </header>
+      <section aria-labelledby="projects-heading">
+        <div class="section-heading">
+          <h2 id="projects-heading">Projects</h2>
+          <p>Current team activity</p>
+        </div>
+        <div id="project-list" class="project-grid" aria-live="polite"></div>
+      </section>
+    </main>
+    <script>
+      const projectList = document.getElementById("project-list");
+      const projectCount = document.getElementById("project-count");
+
+      function statusClass(status) {
+        return status.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+      }
+
+      fetch("project-data.json")
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error(`Unable to load project data (${response.status})`);
+          }
+          return response.json();
+        })
+        .then((data) => {
+          const projects = data.projects || [];
+          projectCount.textContent = projects.length;
+          projectList.innerHTML = projects.map((project) => `
+            <article class="project-card">
+              <div class="project-card__top">
+                <h3>${project.name}</h3>
+                <span class="priority priority--${project.priority.toLowerCase()}">${project.priority} priority</span>
+              </div>
+              <p class="project-card__owner">Owned by ${project.owner}</p>
+              <dl class="project-card__details">
+                <div>
+                  <dt>Status</dt>
+                  <dd><span class="status status--${statusClass(project.status)}">${project.status}</span></dd>
+                </div>
+                <div>
+                  <dt>Recent activity</dt>
+                  <dd>${project.recentActivity}</dd>
+                </div>
+                <div>
+                  <dt>Priority</dt>
+                  <dd>${project.priority}</dd>
+                </div>
+              </dl>
+            </article>
+          `).join("");
+        })
+        .catch((error) => {
+          projectList.innerHTML = `<p class="error">Project data could not be loaded.</p>`;
+          console.error(error);
+        });
+    </script>
+  </body>
+</html>
